@@ -1,0 +1,33 @@
+# Example configuration file for Perplexity CLI
+# Copy this to config.yaml and add your actual API key
+
+# Required: Your Perplexity API key
+api_key: "pplx-your-api-key-here"
+
+# Optional: Default model to use
+model: "sonar"
+
+# Optional: Request timeout in seconds  
+timeout: 30
+
+# Optional: Default temperature (0-2)
+temperature: 0.2
+
+# Optional: Default max tokens
+max_tokens: 1000
+
+# Optional: Output format (text|json)
+output: "text"
+
+# Optional: Search mode (web|academic)
+search_mode: "web"
+
+# Optional: Advanced parameters
+top_p: 0.9
+top_k: 0
+stream: false
+return_images: false
+return_related: false
+
+# Optional: Enable debug logging
+debug: false
