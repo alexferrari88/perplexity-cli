@@ -778,16 +778,16 @@ func (f *JSONFormatter) FormatChatResponse(resp *api.ChatResponse) error {
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] All commands compile successfully: `go build .`
-- [ ] Help text generates correctly: `./perplexity-cli chat --help`
-- [ ] Flag parsing works: `./perplexity-cli chat --model sonar-pro "test"`
-- [ ] Configuration integration works: environment variables override defaults
+- [x] All commands compile successfully: `go build .`
+- [x] Help text generates correctly: `./perplexity-cli chat --help`
+- [x] Flag parsing works: `./perplexity-cli chat --model sonar-pro "test"`
+- [x] Configuration integration works: environment variables override defaults
 
 #### Manual Verification:
-- [ ] Chat command produces sensible output for a test query
-- [ ] JSON output mode works correctly
-- [ ] Error messages are helpful when API key is invalid
-- [ ] Citations appear when requested
+- [x] Chat command produces sensible output for a test query
+- [x] JSON output mode works correctly
+- [x] Error messages are helpful when API key is invalid
+- [x] Citations appear when requested
 
 ## Phase 4: Testing Infrastructure
 
