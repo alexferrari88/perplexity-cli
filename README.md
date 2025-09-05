@@ -2,8 +2,8 @@
 
 A cross-platform command-line interface for interacting with the Perplexity AI API.
 
-[![Release](https://img.shields.io/github/v/release/perplexity-cli/perplexity-cli)](https://github.com/perplexity-cli/perplexity-cli/releases)
-[![Go Report Card](https://goreportcard.com/badge/github.com/perplexity-cli/perplexity-cli)](https://goreportcard.com/report/github.com/perplexity-cli/perplexity-cli)
+[![Release](https://img.shields.io/github/v/release/perplexity-cli/perplexity-cli)](https://github.com/alexferrari88/perplexity-cli/perplexity-cli/releases)
+[![Go Report Card](https://goreportcard.com/badge/github.com/alexferrari88/perplexity-cli/perplexity-cli)](https://goreportcard.com/report/github.com/alexferrari88/perplexity-cli/perplexity-cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Features
@@ -26,16 +26,16 @@ brew install perplexity-cli/tap/perplexity-cli
 
 ### Scoop (Windows)
 ```bash
-scoop bucket add perplexity-cli https://github.com/perplexity-cli/scoop-bucket
+scoop bucket add perplexity-cli https://github.com/alexferrari88/perplexity-cli/scoop-bucket
 scoop install perplexity-cli
 ```
 
 ### Download Binary
-Download the latest release from the [releases page](https://github.com/perplexity-cli/perplexity-cli/releases).
+Download the latest release from the [releases page](https://github.com/alexferrari88/perplexity-cli/perplexity-cli/releases).
 
 ### Go Install
 ```bash
-go install github.com/perplexity-cli/perplexity-cli@latest
+go install github.com/alexferrari88/perplexity-cli/perplexity-cli@latest
 ```
 
 ### Docker
@@ -258,7 +258,7 @@ The CLI provides informative error messages:
 
 ### Building
 ```bash
-git clone https://github.com/perplexity-cli/perplexity-cli.git
+git clone https://github.com/alexferrari88/perplexity-cli/perplexity-cli.git
 cd perplexity-cli
 go build -o perplexity-cli .
 ```
@@ -301,5 +301,5 @@ MIT License - see [LICENSE](LICENSE) for details.
 ## Support
 
 - 📖 Documentation: [docs/](docs/)
-- 🐛 Issues: [GitHub Issues](https://github.com/perplexity-cli/perplexity-cli/issues)
-- 💬 Discussions: [GitHub Discussions](https://github.com/perplexity-cli/perplexity-cli/discussions)
+- 🐛 Issues: [GitHub Issues](https://github.com/alexferrari88/perplexity-cli/perplexity-cli/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/alexferrari88/perplexity-cli/perplexity-cli/discussions)
