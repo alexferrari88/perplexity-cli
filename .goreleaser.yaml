@@ -1,0 +1,154 @@
+project_name: perplexity-cli
+
+env:
+  - GO111MODULE=on
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - id: perplexity-cli
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}} -X main.builtBy=goreleaser
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - LICENSE*
+      - README*
+      - completions/*
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^build:"
+      - "Merge pull request"
+      - "Merge remote-tracking branch"
+      - "Merge branch"
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Others
+      order: 999
+
+release:
+  draft: true
+  prerelease: auto
+  mode: replace
+
+brews:
+  - name: perplexity-cli
+    description: "CLI tool for interacting with Perplexity AI API"
+    homepage: "https://github.com/perplexity-cli/perplexity-cli"
+    license: "MIT"
+    folder: Formula
+    repository:
+      owner: perplexity-cli
+      name: homebrew-tap
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    test: |
+      system "#{bin}/perplexity-cli --version"
+    install: |
+      bin.install "perplexity-cli"
+      bash_completion.install "completions/perplexity-cli.bash" if File.exist? "completions/perplexity-cli.bash"
+      zsh_completion.install "completions/perplexity-cli.zsh" => "_perplexity-cli" if File.exist? "completions/perplexity-cli.zsh"
+      fish_completion.install "completions/perplexity-cli.fish" if File.exist? "completions/perplexity-cli.fish"
+
+scoop:
+  bucket:
+    owner: perplexity-cli
+    name: scoop-bucket
+    token: "{{ .Env.GITHUB_TOKEN }}"
+  commit_author:
+    name: goreleaserbot
+    email: bot@goreleaser.com
+  description: "CLI tool for interacting with Perplexity AI API"
+  homepage: "https://github.com/perplexity-cli/perplexity-cli"
+  license: "MIT"
+
+nfpms:
+  - id: packages
+    package_name: perplexity-cli
+    file_name_template: "{{ .ConventionalFileName }}"
+    vendor: PerplexityCLI
+    homepage: https://github.com/perplexity-cli/perplexity-cli
+    maintainer: Perplexity CLI Team <perplexity-cli@example.com>
+    description: CLI tool for interacting with Perplexity AI API
+    license: MIT
+    formats:
+      - apk
+      - deb
+      - rpm
+    bindir: /usr/bin
+    contents:
+      - src: ./completions/perplexity-cli.bash
+        dst: /usr/share/bash-completion/completions/perplexity-cli
+        file_info:
+          mode: 0644
+      - src: ./completions/perplexity-cli.zsh
+        dst: /usr/share/zsh/site-functions/_perplexity-cli
+        file_info:
+          mode: 0644
+      - src: ./completions/perplexity-cli.fish
+        dst: /usr/share/fish/vendor_completions.d/perplexity-cli.fish
+        file_info:
+          mode: 0644
+
+dockers:
+  - image_templates:
+      - "ghcr.io/perplexity-cli/perplexity-cli:{{ .Tag }}"
+      - "ghcr.io/perplexity-cli/perplexity-cli:latest"
+    dockerfile: Dockerfile
+    build_flag_templates:
+      - --platform=linux/amd64
+      - --platform=linux/arm64
+      - --label=org.opencontainers.image.title={{ .ProjectName }}
+      - --label=org.opencontainers.image.description=CLI tool for Perplexity AI API
+      - --label=org.opencontainers.image.url=https://github.com/perplexity-cli/perplexity-cli
+      - --label=org.opencontainers.image.source=https://github.com/perplexity-cli/perplexity-cli
+      - --label=org.opencontainers.image.version={{ .Version }}
+      - --label=org.opencontainers.image.created={{ time "2006-01-02T15:04:05Z07:00" }}
+      - --label=org.opencontainers.image.revision={{ .FullCommit }}
