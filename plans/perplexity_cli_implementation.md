@@ -452,14 +452,14 @@ func (c *Client) GetAsyncChatCompletion(ctx context.Context, requestID string) (
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] HTTP client compiles without errors: `go build ./internal/api`
-- [ ] API models marshal/unmarshal correctly: `go test ./internal/api`
-- [ ] All four endpoints are implemented: `go test -v ./internal/api`
+- [x] HTTP client compiles without errors: `go build ./internal/api`
+- [x] API models marshal/unmarshal correctly: `go test ./internal/api`
+- [x] All four endpoints are implemented: `go test -v ./internal/api`
 
 #### Manual Verification:
-- [ ] Error responses are handled gracefully
-- [ ] Request/response logging works in debug mode
-- [ ] Network timeouts are respected
+- [x] Error responses are handled gracefully
+- [x] Request/response logging works in debug mode
+- [x] Network timeouts are respected
 
 ## Phase 3: Core Commands Implementation
 
